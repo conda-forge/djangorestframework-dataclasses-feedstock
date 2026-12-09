@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: djangorestframework-dataclasses
+  version: "1.4.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/djangorestframework-dataclasses/djangorestframework_dataclasses-${{ version }}.tar.gz
+  sha256: fffa19b6f650b2c4c346b3cadf42dd9aa5a265a34f0827608953910d01919039
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=61
+    - wheel
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - django >=2.0
+    - djangorestframework >=3.9
+    - typing-extensions >=3.7.4
+
+tests:
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - python -c "from django.conf import settings; settings.configure(DEBUG=True); from rest_framework_dataclasses.serializers import DataclassSerializer"
+      - pip check
+
+about:
+  summary: A dataclasses serializer for Django REST Framework
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/oxan/djangorestframework-dataclasses
+
+extra:
+  recipe-maintainers:
+    - rxm7706
